@@ -52,6 +52,11 @@ definition) that can be deployed on its own or grouped into a training portal.
 | `kafka-monitoring` | Monitoring & observability with JMX/Kafka Exporter, Prometheus and Grafana. |
 | `kafka-flink-mold-alert` | Stream processing with Flink + Kafka — a real-time humidity/mold alerting system. |
 
+### 🐿️ Apache Flink
+| Workshop | Description |
+|----------|-------------|
+| `flink-base` | Shared base environment for the Flink course: Kafka + Kafka UI, Flink 2.0 session cluster, SQL Client, configurable data generators, and a guided tour. (SK, 40 min) |
+
 ### 📊 Grafana
 | Workshop | Description |
 |----------|-------------|

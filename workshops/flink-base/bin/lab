@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# lab up | wait | status | stats | urls | reset | down
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+case "${1:-status}" in
+  up)     dc up -d --build ;;
+  wait)   echo -n "Waiting for Flink and Kafka "
+          until [ "$(dc ps --format '{{.Service}} {{.Health}}' 2>/dev/null | grep -cE '^(kafka|jobmanager) healthy')" = 2 ] \
+             && [ -n "$(dc ps -q taskmanager)" ] \
+             && [ "$(dc ps -a --format '{{.Service}} {{.State}} {{.ExitCode}}' | grep -c '^kafka-init exited 0')" = 1 ]; do echo -n .; sleep 3; done
+          echo " ready" ;;
+  status) dc ps -a --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}' ;;
+  stats)  docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.CPUPerc}}' $(dc ps -q; docker ps -q --filter name=gen-) ;;
+  urls)   echo "Flink UI : http://localhost:${FLINK_UI_PORT:-8081}"; echo "Kafka UI : http://localhost:${KAFKA_UI_PORT:-8080}"; echo "Kafka    : localhost:9094 (from outside Docker), kafka:9092 (inside)" ;;
+  reset)  "$0" gen-stop 2>/dev/null; dc --profile tools down -v --remove-orphans && dc up -d --build ;;
+  gen-stop) docker rm -f $(docker ps -aq --filter name=gen-) 2>/dev/null ;;
+  down)   "$0" gen-stop 2>/dev/null; dc --profile tools down -v --remove-orphans ;;
+  *) echo "usage: lab up|wait|status|stats|urls|reset|down"; exit 2 ;;
+esac

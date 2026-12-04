@@ -1,0 +1,73 @@
+apiVersion: training.educates.dev/v1beta1
+kind: Workshop
+metadata:
+  name: flink-base
+spec:
+  title: "Flink Base – Kafka + Flink lab environment"
+  description: "Shared lab environment for the Apache Flink course: Kafka (KRaft) with Kafka UI, a Flink 2.0 session cluster with SQL Client, and configurable data generators (orders, sensors, clicks). Includes a guided tour of the environment."
+  url: https://github.com/tbocinec/educates-labs
+  difficulty: beginner
+  duration: 40m
+
+  vendor: educates.dev
+  authors:
+    - Tomáš Bočinec
+  tags:
+    - flink
+    - kafka
+    - flink-sql
+    - stream-processing
+
+  publish:
+    image: "$(image_repository)/flink-base-files:$(workshop_version)"
+    files:
+    - directory:
+        path: .
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /README.md
+
+  workshop:
+    image: "ghcr.io/educates/educates-jdk21-environment:latest"
+    files:
+    - image:
+        url: "$(image_repository)/flink-base-files:$(workshop_version)"
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /README.md
+
+  session:
+    namespaces:
+      budget: x-large
+    applications:
+      terminal:
+        enabled: true
+        layout: split
+      editor:
+        enabled: true
+      console:
+        enabled: false
+      docker:
+        enabled: true
+        memory: 5Gi       # measured: ~2.3 GB steady state, ~2.5 GB under load (see README)
+        storage: 12Gi     # images: Flink ~0.7 GB, Kafka, Kafka UI, generator, JDK build stage
+    ingresses:
+    - name: kafka-ui
+      port: 8080
+    - name: flink-ui
+      port: 8081
+    dashboards:
+    - name: Kafka UI
+      url: "$(ingress_protocol)://$(session_namespace)-kafka-ui.$(ingress_domain)"
+    - name: Flink UI
+      url: "$(ingress_protocol)://$(session_namespace)-flink-ui.$(ingress_domain)"

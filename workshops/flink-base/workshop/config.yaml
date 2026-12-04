@@ -1,0 +1,44 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "Flink Base – spoločné prostredie"
+      duration: 40m
+
+      steps:
+      - 00-prehlad
+      - 01-prostredie
+      - 02-kafka-a-generatory
+      - 03-flink-cluster
+      - 04-prvy-flink-sql
+      - 05-generatory-na-mieru
+      - 06-zdroje
+      - 99-zhrnutie
+
+modules:
+- name: 00-prehlad
+  title: Prehľad prostredia
+
+- name: 01-prostredie
+  title: Spustenie a kontrola
+
+- name: 02-kafka-a-generatory
+  title: Kafka a generátory dát
+
+- name: 03-flink-cluster
+  title: Flink cluster a UI
+
+- name: 04-prvy-flink-sql
+  title: Prvý Flink SQL
+
+- name: 05-generatory-na-mieru
+  title: Generátory na mieru
+
+- name: 06-zdroje
+  title: Zdroje a riešenie problémov
+
+- name: 99-zhrnutie
+  title: Zhrnutie

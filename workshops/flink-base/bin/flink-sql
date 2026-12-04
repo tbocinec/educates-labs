@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# flink-sql            interactive SQL Client with the lab tables (orders, sensors, clicks) loaded
+# flink-sql -f x.sql   extra arguments are passed to sql-client.sh
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+exec docker compose -f "$ROOT/docker-compose.yml" run --rm sql-client bin/sql-client.sh -i /opt/sql/00-init.sql "$@"
