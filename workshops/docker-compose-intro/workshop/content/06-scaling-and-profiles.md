@@ -98,7 +98,7 @@ file: ~/scaling-demo/compose.yaml
 
 ```editor:select-matching-text
 file: ~/scaling-demo/compose.yaml
-text: replicas: 3
+text: 'replicas: 3'
 ```
 
 ```terminal:execute

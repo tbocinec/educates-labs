@@ -164,6 +164,14 @@ open a PR and we'll be happy to review it!** 🎉
    existing workshop directory).
 2. Keep the standard layout above; put clickable commands in `terminal:execute`
    blocks and make each step clean up after itself.
+   The body of every action block is **YAML**. If a command contains `: `, a colon at the end,
+   `#`, JSON or several lines, write it as a block:
+   ```
+   command: |-
+     curl --data '{"compatibility": "FULL"}' …
+   ```
+   One invalid block makes Educates show it **and every later block on the page** as plain text.
+   Check with `scripts/check-workshop-blocks.py` (also runs in CI).
 3. Test locally: `educates deploy-workshop -f workshops/<name>/resources/workshop.yaml`.
 4. Open a pull request describing the workshop and what it teaches.
 

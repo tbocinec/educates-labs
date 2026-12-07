@@ -16,7 +16,10 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      
+
+      - name: Check clickable action blocks (invalid YAML breaks the rest of the page)
+        run: pip install pyyaml && python3 scripts/check-workshop-blocks.py
+
       - name: Publish multiple workshops
         uses: educates/educates-github-actions/publish-multiple-workshops@v7
         with:

@@ -219,7 +219,8 @@ session: 1
 
 **Set global compatibility mode:**
 ```terminal:execute
-command: curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" --data '{"compatibility": "BACKWARD"}' http://localhost:8081/config | jq .
+command: |-
+  curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" --data '{"compatibility": "BACKWARD"}' http://localhost:8081/config | jq .
 session: 1
 ```
 
@@ -231,7 +232,8 @@ session: 1
 
 **Set subject-level compatibility:**
 ```terminal:execute
-command: curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" --data '{"compatibility": "FULL"}' http://localhost:8081/config/orders-value | jq .
+command: |-
+  curl -X PUT -H "Content-Type: application/vnd.schemaregistry.v1+json" --data '{"compatibility": "FULL"}' http://localhost:8081/config/orders-value | jq .
 session: 1
 ```
 

@@ -395,54 +395,55 @@ if (record.value() == null) {
 Let's build a robust processor:
 
 ```terminal:execute
-command: cat > /tmp/robust-processor.java << 'EOF'
-public class RobustHumidityProcessor {
-    private final DeadLetterQueue dlq;
-    private final CircuitBreaker databaseCircuit;
-    private final MetricsRecorder metrics;
-    
-    public void process(ConsumerRecord<String, String> record) {
-        String recordId = record.partition() + ":" + record.offset();
-        
-        try {
-            // 1. Deserialize with validation
-            HumidityReading reading = parseAndValidate(record.value());
-            
-            // 2. Business logic with circuit breaker
-            databaseCircuit.execute(() -> saveToDatabase(reading));
-            
-            // 3. Success metrics
-            metrics.recordSuccess(record.topic());
-            
-        } catch (ValidationException e) {
-            // Bad data - don't retry
-            logger.error("Validation failed for {}: {}", recordId, e.getMessage());
-            dlq.send(record, e);
-            metrics.recordValidationError(record.topic());
-            
-        } catch (CircuitBreakerOpenException e) {
-            // Database down - send to DLQ
-            logger.error("Circuit breaker open, sending to DLQ: {}", recordId);
-            dlq.send(record, e);
-            metrics.recordCircuitBreakerError(record.topic());
-            
-        } catch (RetriableException e) {
-            // Transient error - let caller retry
-            logger.warn("Retriable error for {}: {}", recordId, e.getMessage());
-            metrics.recordRetriableError(record.topic());
-            throw e;
-            
-        } catch (Exception e) {
-            // Unknown error - send to DLQ
-            logger.error("Unexpected error for {}", recordId, e);
-            dlq.send(record, e);
-            metrics.recordUnknownError(record.topic());
-        }
-    }
-}
-EOF
-cat /tmp/robust-processor.java
-background: false
+command: |-
+  cat > /tmp/robust-processor.java << 'EOF'
+  public class RobustHumidityProcessor {
+      private final DeadLetterQueue dlq;
+      private final CircuitBreaker databaseCircuit;
+      private final MetricsRecorder metrics;
+      
+      public void process(ConsumerRecord<String, String> record) {
+          String recordId = record.partition() + ":" + record.offset();
+          
+          try {
+              // 1. Deserialize with validation
+              HumidityReading reading = parseAndValidate(record.value());
+              
+              // 2. Business logic with circuit breaker
+              databaseCircuit.execute(() -> saveToDatabase(reading));
+              
+              // 3. Success metrics
+              metrics.recordSuccess(record.topic());
+              
+          } catch (ValidationException e) {
+              // Bad data - don't retry
+              logger.error("Validation failed for {}: {}", recordId, e.getMessage());
+              dlq.send(record, e);
+              metrics.recordValidationError(record.topic());
+              
+          } catch (CircuitBreakerOpenException e) {
+              // Database down - send to DLQ
+              logger.error("Circuit breaker open, sending to DLQ: {}", recordId);
+              dlq.send(record, e);
+              metrics.recordCircuitBreakerError(record.topic());
+              
+          } catch (RetriableException e) {
+              // Transient error - let caller retry
+              logger.warn("Retriable error for {}: {}", recordId, e.getMessage());
+              metrics.recordRetriableError(record.topic());
+              throw e;
+              
+          } catch (Exception e) {
+              // Unknown error - send to DLQ
+              logger.error("Unexpected error for {}", recordId, e);
+              dlq.send(record, e);
+              metrics.recordUnknownError(record.topic());
+          }
+      }
+  }
+  EOF
+  cat /tmp/robust-processor.java
+  background: false
 ```
 
 ---

@@ -110,12 +110,12 @@ file: ~/first-compose/compose.yaml
 
 ```editor:select-matching-text
 file: ~/first-compose/compose.yaml
-text: container_name: my-web
+text: 'container_name: my-web'
 ```
 
 ```editor:select-matching-text
 file: ~/first-compose/compose.yaml
-text: restart: unless-stopped
+text: 'restart: unless-stopped'
 ```
 
 Teraz aplikujte zmeny:

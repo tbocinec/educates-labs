@@ -110,20 +110,21 @@ command: mkdir -p /tmp/grafana-config
 
 **Step 2: Create a custom grafana.ini**
 
-```terminal:
-cat > /tmp/grafana-config/grafana.ini << 'EOF'
-[server]
-protocol = http
-http_port = 3000
+```terminal:execute
+command: |-
+  cat > /tmp/grafana-config/grafana.ini << 'EOF'
+  [server]
+  protocol = http
+  http_port = 3000
 
-[users]
-allow_sign_up = true
-default_theme = light
+  [users]
+  allow_sign_up = true
+  default_theme = light
 
-[auth.anonymous]
-enabled = true
-org_role = Viewer
-EOF
+  [auth.anonymous]
+  enabled = true
+  org_role = Viewer
+  EOF
 ```
 
 **Step 3: Stop current container**

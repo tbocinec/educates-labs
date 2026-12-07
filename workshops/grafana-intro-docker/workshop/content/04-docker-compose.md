@@ -36,34 +36,35 @@ command: mkdir -p ~/grafana-compose && cd ~/grafana-compose
 
 **Create the compose file:**
 
-```terminal:
-cat > docker-compose.yml << 'EOF'
-version: '3.8'
+```terminal:execute
+command: |-
+  cat > docker-compose.yml << 'EOF'
+  version: '3.8'
 
-services:
-  grafana:
-    image: grafana/grafana:latest
-    container_name: grafana
-    restart: unless-stopped
-    ports:
-      - '3000:3000'
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=secret
-      - GF_USERS_ALLOW_SIGN_UP=false
-      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel
-    volumes:
-      - grafana-storage:/var/lib/grafana
-    networks:
-      - grafana
+  services:
+    grafana:
+      image: grafana/grafana:latest
+      container_name: grafana
+      restart: unless-stopped
+      ports:
+        - '3000:3000'
+      environment:
+        - GF_SECURITY_ADMIN_PASSWORD=secret
+        - GF_USERS_ALLOW_SIGN_UP=false
+        - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel
+      volumes:
+        - grafana-storage:/var/lib/grafana
+      networks:
+        - grafana
 
-volumes:
-  grafana-storage:
-    driver: local
+  volumes:
+    grafana-storage:
+      driver: local
 
-networks:
-  grafana:
-    driver: bridge
-EOF
+  networks:
+    grafana:
+      driver: bridge
+  EOF
 ```
 
 ---
@@ -175,64 +176,66 @@ Let's extend our setup to include Prometheus as a data source!
 
 **Update docker-compose.yml:**
 
-```terminal:
-cat > docker-compose.yml << 'EOF'
-version: '3.8'
+```terminal:execute
+command: |-
+  cat > docker-compose.yml << 'EOF'
+  version: '3.8'
 
-services:
-  prometheus:
-    image: prom/prometheus:latest
-    container_name: prometheus
-    restart: unless-stopped
-    ports:
-      - '9090:9090'
-    volumes:
-      - ./prometheus.yml:/etc/prometheus/prometheus.yml
-      - prometheus-storage:/prometheus
-    networks:
-      - grafana
+  services:
+    prometheus:
+      image: prom/prometheus:latest
+      container_name: prometheus
+      restart: unless-stopped
+      ports:
+        - '9090:9090'
+      volumes:
+        - ./prometheus.yml:/etc/prometheus/prometheus.yml
+        - prometheus-storage:/prometheus
+      networks:
+        - grafana
 
-  grafana:
-    image: grafana/grafana:latest
-    container_name: grafana
-    restart: unless-stopped
-    ports:
-      - '3000:3000'
-    environment:
-      - GF_SECURITY_ADMIN_PASSWORD=secret
-      - GF_USERS_ALLOW_SIGN_UP=false
-      - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel
-    volumes:
-      - grafana-storage:/var/lib/grafana
-    networks:
-      - grafana
-    depends_on:
-      - prometheus
+    grafana:
+      image: grafana/grafana:latest
+      container_name: grafana
+      restart: unless-stopped
+      ports:
+        - '3000:3000'
+      environment:
+        - GF_SECURITY_ADMIN_PASSWORD=secret
+        - GF_USERS_ALLOW_SIGN_UP=false
+        - GF_INSTALL_PLUGINS=grafana-clock-panel,grafana-piechart-panel
+      volumes:
+        - grafana-storage:/var/lib/grafana
+      networks:
+        - grafana
+      depends_on:
+        - prometheus
 
-volumes:
-  grafana-storage:
-    driver: local
-  prometheus-storage:
-    driver: local
+  volumes:
+    grafana-storage:
+      driver: local
+    prometheus-storage:
+      driver: local
 
-networks:
-  grafana:
-    driver: bridge
-EOF
+  networks:
+    grafana:
+      driver: bridge
+  EOF
 ```
 
 **Create Prometheus configuration:**
 
-```terminal:
-cat > prometheus.yml << 'EOF'
-global:
-  scrape_interval: 15s
+```terminal:execute
+command: |-
+  cat > prometheus.yml << 'EOF'
+  global:
+    scrape_interval: 15s
 
-scrape_configs:
-  - job_name: 'prometheus'
-    static_configs:
-      - targets: ['localhost:9090']
-EOF
+  scrape_configs:
+    - job_name: 'prometheus'
+      static_configs:
+        - targets: ['localhost:9090']
+  EOF
 ```
 
 **Start both services:**

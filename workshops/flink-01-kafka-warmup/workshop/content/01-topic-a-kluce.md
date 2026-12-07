@@ -28,7 +28,8 @@ Každá partícia má svojho **lídra** (`Leader: 1`). Máme len jeden broker, t
 Pošleme šesť správ. Pred dvojbodkou je **kľúč** (meno používateľa), za ňou hodnota (akcia):
 
 ```terminal:execute
-command: printf 'jana:login\npeter:login\njana:add_to_cart\nlucia:login\njana:checkout\npeter:logout\n' | kafka console-producer --topic warmup --reader-property parse.key=true --reader-property key.separator=:
+command: |-
+  printf 'jana:login\npeter:login\njana:add_to_cart\nlucia:login\njana:checkout\npeter:logout\n' | kafka console-producer --topic warmup --reader-property parse.key=true --reader-property key.separator=:
 session: 1
 ```
 
