@@ -4,7 +4,7 @@
 . "$(dirname "$(readlink -f "$0")")/_common.sh"
 f="${1:?usage: table-api Name.java   (the file is in $ROOT/tableapi/)}"; shift
 cls="$(basename "$f" .java)"
-exec docker compose -f "$ROOT/docker-compose.yml" run --rm table-api bash -c "
+exec docker compose -f "$ROOT/docker-compose.yml" ${LAB_BUILD:+-f "$ROOT/docker-compose.build.yml"} run --rm ${BUILD_FLAG:-} table-api bash -c "
   set -e; mkdir -p /tmp/classes
   echo '» javac $f'; javac -nowarn -cp '/opt/flink/lib/*' -d /tmp/classes '/opt/tableapi/$f'
   jar cf /tmp/job.jar -C /tmp/classes .

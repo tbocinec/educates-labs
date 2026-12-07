@@ -1,5 +1,6 @@
 # flink-base – shared lab environment: Kafka 4.2 (KRaft) + Kafka UI + Flink 2.3 session cluster + data generators
 #   lab up | lab status | lab stats | lab reset | gen start all | flink-sql
+# Images flink-lab, flink-lab-jdk, flink-lab-generator are prebuilt by CI (ghcr.io/tbocinec); to build them locally: LAB_BUILD=1 lab up
 # Ports (published on localhost): Flink UI 8081, Kafka UI 8080, Kafka for clients outside Docker 9094.
 # Locally, when a port is taken:  FLINK_UI_PORT=18081 KAFKA_UI_PORT=18080 lab up
 # TaskManagers: TM_COUNT (default 1), TM_SLOTS (4), TM_MEMORY (1600m), TM_MEM_LIMIT (1856m) – a workshop can set them in lab.env
@@ -80,8 +81,7 @@ services:
     mem_limit: 640m
 
   init-checkpoints:                 # named volume is root-owned; Flink runs as uid 9999
-    image: flink-lab:2.3.0
-    build: { context: ./flink, target: lab }
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
     user: root
     entrypoint: ["bash", "-c", "chown -R flink:flink /checkpoints"]
     volumes:
@@ -89,7 +89,7 @@ services:
     mem_limit: 128m
 
   jobmanager:
-    image: flink-lab:2.3.0
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
     command: jobmanager
     depends_on:
       init-checkpoints: { condition: service_completed_successfully }
@@ -108,7 +108,7 @@ services:
       start_period: 5s
 
   taskmanager:
-    image: flink-lab:2.3.0
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
     command: taskmanager
     depends_on:
       jobmanager: { condition: service_healthy }
@@ -139,7 +139,7 @@ services:
   # ---- on demand (docker compose run …, usually through bin/gen and bin/flink-sql) ----
   sql-client:
     profiles: [tools]
-    image: flink-lab:2.3.0
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
     command: ["bin/sql-client.sh", "-i", "/opt/sql/00-init.sql"]
     environment: *flink-env
     volumes:
@@ -150,8 +150,7 @@ services:
 
   table-api:                        # bin/table-api X.java: javac + flink run against the session cluster
     profiles: [tools]
-    image: flink-lab-jdk:2.3.0
-    build: { context: ./flink, target: tableapi }
+    image: ghcr.io/tbocinec/flink-lab-jdk:2.3.0
     environment: *flink-env
     volumes:
       - ./tableapi:/opt/tableapi
@@ -160,8 +159,7 @@ services:
 
   generator:
     profiles: [tools]
-    image: flink-lab-generator:2
-    build: ./generator
+    image: ghcr.io/tbocinec/flink-lab-generator:2
     environment:
       BOOTSTRAP: kafka:9092
     mem_limit: 320m

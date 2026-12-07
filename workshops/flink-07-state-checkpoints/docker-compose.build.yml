@@ -1,0 +1,8 @@
+# Local build of the lab images (instead of pulling them from ghcr.io). Used when LAB_BUILD=1 (see bin/_common.sh).
+services:
+  init-checkpoints: { build: { context: ./flink, target: lab } }
+  jobmanager:       { build: { context: ./flink, target: lab } }
+  taskmanager:      { build: { context: ./flink, target: lab } }
+  sql-client:       { build: { context: ./flink, target: lab } }
+  table-api:        { build: { context: ./flink, target: tableapi } }
+  generator:        { build: ./generator }

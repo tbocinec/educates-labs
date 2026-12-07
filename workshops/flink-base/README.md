@@ -83,8 +83,9 @@ z `lab.env`, PostgreSQL healthy, JDBC `SELECT` z Flinku, CSV v `data/`). Ostatn�
 v nich spustená nebola (lokálne sa zmestí len jedna naraz).
 
 Neoverené: klikanie na `terminal:execute` bloky v prehliadači a viac súbežných session.
-Prvé spustenie buildí 2 image (Flink s konektorom a generátor, v ňom sa sťahuje `eclipse-temurin:17-jdk`).
-Rýchlejšie by bolo publikovať `flink-lab:2.3.0` a `flink-lab-generator:2` do registra a v compose použiť tie.
+Obrazy `flink-lab:2.3.0`, `flink-lab-jdk:2.3.0` a `flink-lab-generator:2` zostavuje CI (job `build-lab-images`) a publikuje ich do
+`ghcr.io/tbocinec/`; compose ich len sťahuje (jedna vrstva z GHCR, žiadny build ani Maven v relácii). Lokálny build: `LAB_BUILD=1 lab up`
+(použije `docker-compose.build.yml`). Pri zmene `flink/Dockerfile` alebo `generator/` treba zmeniť aj tag v compose.
 
 ### Lokálny Educates za firemnou sieťou (WSL, TLS inšpekcia, wildcard DNS)
 

@@ -10,7 +10,7 @@ case "${1:-status}" in
     [ "$what" = all ] && what="$ALL"
     for s in $what; do
       docker rm -f "gen-$s" >/dev/null 2>&1
-      dc run -d --build --no-deps --name "gen-$s" generator "$s" "$@" >/dev/null && echo "started gen-$s ($s $*)"
+      dc run -d $BUILD_FLAG --no-deps --name "gen-$s" generator "$s" "$@" >/dev/null && echo "started gen-$s ($s $*)"
     done ;;
   stop)
     what="${2:?scenario|all}"; [ "$what" = all ] && what="$ALL users customers"
