@@ -7,8 +7,7 @@ spec:
   description: "Event time on your own numbers: a tumbling window and its watermark, late events and dropped records, a 5 s vs 30 s watermark delay, an idle partition that freezes the watermark and the idle-timeout fix, plus HOP, CUMULATE and SESSION windows."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 20m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

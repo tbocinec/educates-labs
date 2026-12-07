@@ -7,8 +7,7 @@ spec:
   description: "Learn stream processing with Apache Flink and Kafka by building a real-time humidity monitoring system. Filter sensor data, detect mold risk, and route alerts using both Java DataStream API and Flink SQL."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 75m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Kafka Flink Workshop Team

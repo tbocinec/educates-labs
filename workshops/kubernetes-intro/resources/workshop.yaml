@@ -7,7 +7,7 @@ spec:
   description: "Prvý kontakt s Kubernetes — obhliadka klastra, spustenie prvého Podu, prechod na Deployments so škálovaním a rolling updates, konfigurácia cez ConfigMap a na záver scenár, v ktorom si od začiatku do konca odprevádzkujete reálnu aplikáciu."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 90m
+  duration: 120m
   publish:
     image: "$(image_repository)/kubernetes-intro-files:$(workshop_version)"
     files:

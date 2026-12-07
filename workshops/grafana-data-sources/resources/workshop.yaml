@@ -4,6 +4,7 @@ metadata:
   name: grafana-data-sources
 spec:
   title: "Grafana Data Sources Workshop"
+  duration: 120m
   description: "Learn how to connect Grafana to various data sources: Prometheus, InfluxDB, and ClickHouse."
   url: https://github.com/tbocinec/educates-labs
   

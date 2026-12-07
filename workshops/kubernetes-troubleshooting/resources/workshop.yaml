@@ -7,7 +7,7 @@ spec:
   description: "Praktický workshop o diagnostike rozbitých workloadov v Kubernetes — jedna opakovateľná metóda ladenia použitá na šiestich reálnych poruchách: ImagePullBackOff, CreateContainerConfigError, CrashLoopBackOff, OOMKilled, nenaplánovateľné Pody a Services bez endpointov."
   url: https://github.com/tbocinec/educates-labs
   difficulty: intermediate
-  duration: 60m
+  duration: 120m
   publish:
     image: "$(image_repository)/kubernetes-troubleshooting-files:$(workshop_version)"
     files:

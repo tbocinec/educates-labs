@@ -7,8 +7,7 @@ spec:
   description: "Read a Flink 2.3 cluster like an operator: JobManager, two TaskManagers and slots in the Web UI, operator chains and shuffles in the job graph, a job without free slots, a TaskManager crash and recovery, the TaskManager memory model, SQL Client result modes."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 25m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

@@ -7,8 +7,7 @@ spec:
   description: "Shared lab environment for the Apache Flink course: Kafka (KRaft) with Kafka UI, a Flink 2.3 session cluster with SQL Client, and configurable data generators (orders, sensors, clicks, users, customers, payments). Includes a guided tour of the environment."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 40m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

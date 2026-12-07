@@ -7,8 +7,7 @@ spec:
   description: "State survives a crash and a planned restart: a stateful SQL job into upsert-kafka, checkpoints in the Web UI, killing the TaskManager, stop with a savepoint and resume, and what happens without a savepoint."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 20m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

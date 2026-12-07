@@ -4,6 +4,7 @@ metadata:
   name: "docker-networking-storage"
 spec:
   title: "Docker: Sieťovanie, porty a úložisko"
+  duration: 120m
   description: "Pokročilý praktický workshop pokrývajúci mapovanie portov v Dockeri, volumes, perzistentné dáta, bind mounts, docker cp a sieťovanie kontajnerov — vrátane používateľom definovaných bridge sietí, DNS rozlíšenia, izolácie sietí a host networkingu."
   url: https://github.com/tbocinec/educates-labs
   publish:

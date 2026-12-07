@@ -7,8 +7,7 @@ spec:
   description: "Master Kafka producer fundamentals in 45 minutes with hands-on Java exercises. Learn ProducerRecord, keys, partitioning, async/sync modes, and error handling."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 45m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Kafka Workshop Team

@@ -4,6 +4,7 @@ metadata:
   name: grafana-intro-docker
 spec:
   title: "Grafana with Docker - Quick Start"
+  duration: 120m
   description: "Learn how to run Grafana using official Docker images and Docker Compose."
   url: https://github.com/tbocinec/educates-labs
   

@@ -4,6 +4,7 @@ metadata:
   name: "kafka-intro-java"
 spec:
   title: "Kafka with Java Applications"
+  duration: 120m
   description: "Java workshop for Apache Kafka with producer/consumer applications. Environment includes Java JDK 21 and text editor (accessible via Editor tab)."
   url: https://github.com/tbocinec/educates-labs
   publish:

@@ -4,6 +4,7 @@ metadata:
   name: grafana-intro
 spec:
   title: "Grafana Intro Workshop"
+  duration: 120m
   description: "Learn how to install, start, access Grafana and build a first dashboard."
   url: https://github.com/tbocinec/educates-labs
   

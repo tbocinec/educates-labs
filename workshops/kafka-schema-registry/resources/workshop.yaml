@@ -7,8 +7,7 @@ spec:
   description: "Master data governance in Kafka with hands-on Schema Registry exercises. Learn Avro schemas, evolution, compatibility modes, and contract-based development."
   url: https://github.com/tbocinec/educates-labs
   difficulty: intermediate
-  duration: 90m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Kafka Workshop Team

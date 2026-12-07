@@ -7,8 +7,7 @@ spec:
   description: "From SELECT 'ahoj' to a continuous Kafka-to-Kafka pipeline: tables over topics, changelog (+I/-U/+U), the append-only sink error and upsert-kafka, EXPLAIN, a join with a customer table and STATE_TTL, and the same steps in the Java Table API."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 35m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

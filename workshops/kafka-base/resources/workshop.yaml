@@ -4,6 +4,7 @@ metadata:
   name: "kafka-base"
 spec:
   title: "Kafka Basics"
+  duration: 120m
   description: "Basic workshop for Apache Kafka with automatic startup. Environment includes Java JDK 21 and text editor (accessible via Editor tab)."
   url: https://github.com/tbocinec/educates-labs
   publish:

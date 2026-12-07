@@ -4,6 +4,7 @@ metadata:
   name: "kafka-connect"
 spec:
   title: "Kafka Connect with PostgreSQL"
+  duration: 120m
   description: "Learn how to stream data from PostgreSQL to Kafka using Kafka Connect JDBC Source Connector. Workshop includes PostgreSQL database, Kafka Connect, and Kafka UI."
   url: https://github.com/tbocinec/educates-labs
   publish:

@@ -4,6 +4,7 @@ metadata:
   name: grafana-alerting
 spec:
   title: "Grafana Alerting Workshop"
+  duration: 120m
   description: "Hands-on workshop for setting up end-to-end alerting in Grafana with ClickHouse. Learn to create alerts using Grafana Unified Alerting, configure notifications, and test alert scenarios."
   url: https://github.com/tbocinec/educates-labs
   

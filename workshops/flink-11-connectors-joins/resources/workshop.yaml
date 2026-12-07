@@ -7,8 +7,7 @@ spec:
   description: "Connect Flink to more than Kafka: read a PostgreSQL table and a CSV file, enrich a Kafka stream with a lookup join, a temporal join and an interval join, and write the result back to PostgreSQL with the JDBC upsert sink."
   url: https://github.com/tbocinec/educates-labs
   difficulty: intermediate
-  duration: 30m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

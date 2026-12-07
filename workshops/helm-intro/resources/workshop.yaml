@@ -7,7 +7,7 @@ spec:
   description: "Praktický úvod do Helmu v dvoch častiach — najprv používanie hotových chartov (repozitáre, inštalácia, values, rollback), potom inštalácia reálnej aplikácie (Grafana) s prihlásením cez vlastnú záložku, potom tvorba vlastného chartu. Voliteľná posledná úroveň je rozcestník na pokročilé témy."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 55m
+  duration: 120m
   publish:
     image: "$(image_repository)/helm-intro-files:$(workshop_version)"
     files:

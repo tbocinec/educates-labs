@@ -4,6 +4,7 @@ metadata:
   name: ahoj-healthineers
 spec:
   title: "Ahoj Healthineers"
+  duration: 120m
   description: "Simple welcome workshop for Healthineers team. Demonstration of Educates platform basics."
   url: https://github.com/tbocinec/educates-labs
   

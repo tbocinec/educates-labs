@@ -4,6 +4,7 @@ metadata:
   name: "dockerfile-intro"
 spec:
   title: "Vytváranie Docker images pomocou Dockerfile"
+  duration: 120m
   description: "Praktický workshop o základoch Dockerfile — písanie Dockerfile, pochopenie vrstiev (layers) image a cachingu, kľúčové inštrukcie, osvedčené postupy a multi-stage builds pre images pripravené do produkcie."
   url: https://github.com/tbocinec/educates-labs
   publish:

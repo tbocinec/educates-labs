@@ -7,8 +7,7 @@ spec:
   description: "Learn the essentials of Kafka producers and consumers with hands-on Java exercises. Environment includes Java JDK 21, Docker, and text editor."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 90m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Kafka Workshop Team

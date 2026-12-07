@@ -7,8 +7,7 @@ spec:
   description: "Troubleshooting like on call: backpressure and busy time in the Web UI and REST API, consumer lag, data skew with parallelism 4 and 5 keys, fixing the root cause, and a restart loop caused by bad records."
   url: https://github.com/tbocinec/educates-labs
   difficulty: intermediate
-  duration: 25m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec

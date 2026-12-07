@@ -4,6 +4,7 @@ metadata:
   name: "docker-compose-intro"
 spec:
   title: "Úvod do Docker Compose"
+  duration: 120m
   description: "Praktický workshop pokrývajúci základy Docker Compose — definovanie viackontajnerových aplikácií v YAML, správu životného cyklu services, networking medzi services, konfiguráciu environment, volumes a základné Compose CLI príkazy."
   url: https://github.com/tbocinec/educates-labs
   publish:

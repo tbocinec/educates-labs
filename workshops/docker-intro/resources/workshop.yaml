@@ -4,6 +4,7 @@ metadata:
   name: "docker-intro"
 spec:
   title: "Úvod do Dockeru"
+  duration: 120m
   description: "Komplexný praktický workshop pokrývajúci základy Dockeru — sťahovanie images, spúšťanie containers, vykonávanie príkazov vo vnútri containers, správu životného cyklu containera, prezeranie logov, prácu s environment variables a skúmanie Docker images."
   url: https://github.com/tbocinec/educates-labs
   publish:

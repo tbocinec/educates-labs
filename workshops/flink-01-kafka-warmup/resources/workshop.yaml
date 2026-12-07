@@ -7,8 +7,7 @@ spec:
   description: "Kafka recap before Flink: topics and partitions, keys and ordering, consumer groups and lag, offset reset and replay of the log. Kafka 4.2 + Kafka UI, mock user data."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
-  duration: 15m
-
+  duration: 120m
   vendor: educates.dev
   authors:
     - Tomáš Bočinec
