@@ -7,7 +7,7 @@ spec:
   description: Master Apache Kafka consumer patterns with hands-on exercises using humidity sensor data
   url: https://github.com/yourusername/educates-labs
   difficulty: intermediate
-  duration: 2h30m
+  duration: 150m
 
   vendor: educates.dev
   authors:

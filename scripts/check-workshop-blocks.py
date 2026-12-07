@@ -33,5 +33,12 @@ for f in sorted(glob.glob(os.path.join(root, '*', 'workshop', 'content', '**', '
         if why:
             bad += 1
             print(f'{os.path.relpath(f)}:{line} [{kind}] {why}\n    {body.splitlines()[0][:140] if body else ""}')
+# resources/workshop.yaml: the Educates CRD accepts only spec.duration matching ^\d+(s|m|h)$ (e.g. 150m, not 2h30m)
+for f in sorted(glob.glob(os.path.join(root, '*', 'resources', 'workshop.yaml'))):
+    for doc in yaml.safe_load_all(open(f, encoding='utf-8')):
+        d = ((doc or {}).get('spec') or {}).get('duration') if isinstance(doc, dict) and doc.get('kind') == 'Workshop' else None
+        if d is not None and not re.fullmatch(r'\d+(s|m|h)', str(d)):
+            bad += 1
+            print(f'{os.path.relpath(f)}: spec.duration "{d}" – Educates accepts only one unit, e.g. 150m')
 print(f'{total} action blocks checked, {bad} broken')
 sys.exit(1 if bad else 0)
