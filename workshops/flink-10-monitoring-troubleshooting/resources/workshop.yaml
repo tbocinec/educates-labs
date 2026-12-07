@@ -1,0 +1,75 @@
+apiVersion: training.educates.dev/v1beta1
+kind: Workshop
+metadata:
+  name: flink-10-monitoring-troubleshooting
+spec:
+  title: "Flink 10 – Find the bottleneck"
+  description: "Troubleshooting like on call: backpressure and busy time in the Web UI and REST API, consumer lag, data skew with parallelism 4 and 5 keys, fixing the root cause, and a restart loop caused by bad records."
+  url: https://github.com/tbocinec/educates-labs
+  difficulty: intermediate
+  duration: 25m
+
+  vendor: educates.dev
+  authors:
+    - Tomáš Bočinec
+  tags:
+    - flink
+    - monitoring
+    - troubleshooting
+    - backpressure
+
+  publish:
+    image: "$(image_repository)/flink-10-monitoring-troubleshooting-files:$(workshop_version)"
+    files:
+    - directory:
+        path: .
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+      - /lab.env
+
+  workshop:
+    image: "ghcr.io/educates/educates-jdk21-environment:latest"
+    files:
+    - image:
+        url: "$(image_repository)/flink-10-monitoring-troubleshooting-files:$(workshop_version)"
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+      - /lab.env
+
+  session:
+    namespaces:
+      budget: x-large
+    applications:
+      terminal:
+        enabled: true
+        layout: split
+      editor:
+        enabled: true
+      console:
+        enabled: false
+      docker:
+        enabled: true
+        memory: 5Gi       # the lab needs ~2.5-3 GB (see flink-base/README.md)
+        storage: 12Gi     # images: Flink ~1.7 GB, Kafka, Kafka UI, generator, JDK build stage
+    ingresses:
+    - name: kafka-ui
+      port: 8080
+    - name: flink-ui
+      port: 8081
+    dashboards:
+    - name: Kafka UI
+      url: "$(ingress_protocol)://$(session_namespace)-kafka-ui.$(ingress_domain)"
+    - name: Flink UI
+      url: "$(ingress_protocol)://$(session_namespace)-flink-ui.$(ingress_domain)"

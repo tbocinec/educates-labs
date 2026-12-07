@@ -55,7 +55,17 @@ definition) that can be deployed on its own or grouped into a training portal.
 ### 🐿️ Apache Flink
 | Workshop | Description |
 |----------|-------------|
-| `flink-base` | Shared base environment for the Flink course: Kafka + Kafka UI, Flink 2.0 session cluster, SQL Client, configurable data generators, and a guided tour. (SK, 40 min) |
+| `flink-base` | Shared base environment for the Flink course: Kafka + Kafka UI, Flink 2.3 session cluster, SQL Client, optional PostgreSQL, configurable data generators, and a guided tour. (SK, 40 min) |
+| `flink-01-kafka-warmup` | Kafka recap: partitions and keys, consumer groups and lag, offset reset and replay. (SK, 15 min) |
+| `flink-02-architecture` | The Flink 2.3 Web UI like an operator: 2 TaskManagers, slots, chains and shuffles, a job without slots, a TaskManager crash, memory model, SQL Client result modes. (SK, 25 min) |
+| `flink-03-flink-sql` | Flink SQL from `SELECT 'ahoj'` to Kafka → Kafka: changelog, append-only sink error and upsert-kafka, EXPLAIN, join + STATE_TTL, the same in the Table API. (SK, 35 min) |
+| `flink-05-time-windows` | Event time, watermarks, late data, 5 s vs 30 s watermark delay, an idle partition, HOP / CUMULATE / SESSION. (SK, 20 min) |
+| `flink-07-state-checkpoints` | State survives a crash and a planned restart: checkpoints, killing the TaskManager, savepoint and restore, a start without state. (SK, 20 min) |
+| `flink-10-monitoring-troubleshooting` | Find the bottleneck: backpressure and busy time (UI, REST), consumer lag, skew, fixing the root cause, a restart loop with a poison pill. (SK, 25 min) |
+| `flink-11-connectors-joins` | Kafka + PostgreSQL + CSV file: lookup, temporal, interval and regular joins, JDBC upsert sink. (SK, 30 min) |
+
+> The `flink-NN-*` workshops contain a copy of the `flink-base` environment. Change it only in
+> `flink-base`, then run `scripts/sync-flink-base.sh`.
 
 ### 📊 Grafana
 | Workshop | Description |

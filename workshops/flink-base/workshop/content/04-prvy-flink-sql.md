@@ -4,7 +4,7 @@ title: Prvý Flink SQL
 
 # Prvý Flink SQL
 
-Teraz najdôležitejšie: SQL nad Kafkou. Tabuľky `orders`, `sensors` a `clicks` sú už
+Teraz najdôležitejšie: SQL nad Kafkou. Tabuľky `orders`, `sensors`, `clicks` a ďalšie sú už
 **vytvorené** (súbor `sql/00-init.sql`) – každá je len *popis*, ako čítať príslušný topic.
 Žiadne dáta sa nekopírujú.
 

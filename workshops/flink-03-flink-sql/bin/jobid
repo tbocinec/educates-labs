@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# jobid NAME    ID of the running (or restarting) job whose name contains NAME, e.g.  J=$(jobid lab10)
+"$(dirname "$(readlink -f "$0")")/flink" list 2>/dev/null | grep -F "${1:?job name (or a part of it)}" | grep -E 'RUNNING|RESTARTING' | awk '{print $4}' | head -1

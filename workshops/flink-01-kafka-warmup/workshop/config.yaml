@@ -1,0 +1,32 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "01 · Kafka warm-up"
+      duration: 15m
+
+      steps:
+      - 00-uvod
+      - 01-topic-a-kluce
+      - 02-consumer-groups
+      - 03-replay
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-topic-a-kluce
+  title: "Topic, kľúč a partícia"
+
+- name: 02-consumer-groups
+  title: "Consumer groups a lag"
+
+- name: 03-replay
+  title: "Reset offsetov a replay"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

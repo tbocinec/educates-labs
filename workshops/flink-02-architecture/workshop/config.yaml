@@ -1,0 +1,44 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "02 · Architektúra vo Flink UI"
+      duration: 25m
+
+      steps:
+      - 00-uvod
+      - 01-prehliadka-ui
+      - 02-prvy-job
+      - 03-rezimy-vysledkov
+      - 04-malo-slotov
+      - 05-pad-taskmanagera
+      - 06-pamat
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-prehliadka-ui
+  title: "Prehliadka Flink UI"
+
+- name: 02-prvy-job
+  title: "Job, reťazenie a shuffle"
+
+- name: 03-rezimy-vysledkov
+  title: "Režimy výsledkov v SQL Cliente"
+
+- name: 04-malo-slotov
+  title: "Keď chýbajú sloty"
+
+- name: 05-pad-taskmanagera
+  title: "Pád TaskManagera"
+
+- name: 06-pamat
+  title: "Pamäť TaskManagera"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

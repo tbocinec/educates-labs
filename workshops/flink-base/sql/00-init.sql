@@ -54,3 +54,55 @@ CREATE TABLE clicks (
   'scan.startup.mode' = 'earliest-offset',
   'format' = 'json'
 );
+
+-- mock people (gen start users / gen start customers)
+CREATE TABLE users (
+  user_id STRING,
+  name    STRING,
+  email   STRING,
+  country STRING,
+  ts      TIMESTAMP(3),
+  WATERMARK FOR ts AS ts - INTERVAL '5' SECOND
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'users',
+  'properties.bootstrap.servers' = 'kafka:9092',
+  'properties.group.id' = 'flink-base-users',
+  'scan.startup.mode' = 'earliest-offset',
+  'format' = 'json'
+);
+
+-- customers = latest value per customer_id (compacted topic, upsert-kafka reads it as a changelog)
+CREATE TABLE customers (
+  customer_id INT,
+  name        STRING,
+  email       STRING,
+  country     STRING,
+  city        STRING,
+  tier        STRING,
+  ts          TIMESTAMP(3),
+  PRIMARY KEY (customer_id) NOT ENFORCED
+) WITH (
+  'connector' = 'upsert-kafka',
+  'topic' = 'customers',
+  'properties.bootstrap.servers' = 'kafka:9092',
+  'key.format' = 'json',
+  'value.format' = 'json'
+);
+
+-- payments for orders (gen start orders --payments-pct 90): 1–30 s after the order
+CREATE TABLE payments (
+  payment_id BIGINT,
+  order_id   BIGINT,
+  amount     DECIMAL(10,2),
+  `method`   STRING,
+  ts         TIMESTAMP(3),
+  WATERMARK FOR ts AS ts - INTERVAL '5' SECOND
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'payments',
+  'properties.bootstrap.servers' = 'kafka:9092',
+  'properties.group.id' = 'flink-base-payments',
+  'scan.startup.mode' = 'earliest-offset',
+  'format' = 'json'
+);

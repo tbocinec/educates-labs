@@ -3,4 +3,5 @@
 # runs /opt/kafka/bin/kafka-<tool>.sh inside the broker container against kafka:9092
 . "$(dirname "$(readlink -f "$0")")/_common.sh"
 tool="${1:?tool: topics | console-consumer | consumer-groups | get-offsets | configs …}"; shift
-exec docker compose -f "$ROOT/docker-compose.yml" exec kafka "/opt/kafka/bin/kafka-$tool.sh" --bootstrap-server kafka:9092 "$@"
+tty=(); [ -t 0 ] || tty=(-T)              # piped input (printf … | kafka console-producer …) needs exec -T
+exec docker compose -f "$ROOT/docker-compose.yml" exec "${tty[@]}" kafka "/opt/kafka/bin/kafka-$tool.sh" --bootstrap-server kafka:9092 "$@"

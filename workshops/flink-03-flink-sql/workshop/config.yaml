@@ -1,0 +1,48 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "03 · Flink SQL krok za krokom"
+      duration: 35m
+
+      steps:
+      - 00-uvod
+      - 01-prvy-select
+      - 02-tabulka-nad-kafkou
+      - 03-agregacia-changelog
+      - 04-zapis-do-kafky
+      - 05-explain
+      - 06-join
+      - 07-table-api
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-prvy-select
+  title: "Prvý SELECT bez tabuliek"
+
+- name: 02-tabulka-nad-kafkou
+  title: "Tabuľka nad Kafkou"
+
+- name: 03-agregacia-changelog
+  title: "Agregácia a changelog"
+
+- name: 04-zapis-do-kafky
+  title: "Zápis do Kafky: chyba a oprava"
+
+- name: 05-explain
+  title: "EXPLAIN: čo Flink naozaj spustí"
+
+- name: 06-join
+  title: "Join so zákazníkmi a STATE_TTL"
+
+- name: 07-table-api
+  title: "To isté v Table API (bonus)"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

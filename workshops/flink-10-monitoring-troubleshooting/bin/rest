@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# rest /jobs/overview     GET from the Flink REST API (JobManager, port 8081), pretty-printed when python3 is available
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+out="$(dc exec -T jobmanager curl -s "localhost:8081${1:?path, e.g. rest /jobs/overview}")"
+if command -v python3 >/dev/null 2>&1; then printf '%s' "$out" | python3 -m json.tool 2>/dev/null || printf '%s\n' "$out"; else printf '%s\n' "$out"; fi

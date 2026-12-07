@@ -1,0 +1,40 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "10 · Nájdi úzke miesto"
+      duration: 25m
+
+      steps:
+      - 00-uvod
+      - 01-pomaly-job
+      - 02-rest-api
+      - 03-viac-paralelizmu
+      - 04-oprava
+      - 05-restart-loop
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-pomaly-job
+  title: "Pomalý job"
+
+- name: 02-rest-api
+  title: "To isté cez REST API"
+
+- name: 03-viac-paralelizmu
+  title: "Pomôže paralelizmus?"
+
+- name: 04-oprava
+  title: "Oprava príčiny"
+
+- name: 05-restart-loop
+  title: "Reštartovacia slučka"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

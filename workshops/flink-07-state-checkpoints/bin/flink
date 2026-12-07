@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# flink <args>   the Flink CLI inside the JobManager:  flink list | flink run … | flink cancel <jobid>
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+exec docker compose -f "$ROOT/docker-compose.yml" exec jobmanager flink "$@"

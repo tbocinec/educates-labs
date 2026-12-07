@@ -1,0 +1,40 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "07 · Stav, checkpointy a savepointy"
+      duration: 20m
+
+      steps:
+      - 00-uvod
+      - 01-stavovy-job
+      - 02-checkpointy
+      - 03-pad
+      - 04-savepoint
+      - 05-bez-savepointu
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-stavovy-job
+  title: "Stavový job"
+
+- name: 02-checkpointy
+  title: "Checkpointy v UI"
+
+- name: 03-pad
+  title: "Pád TaskManagera"
+
+- name: 04-savepoint
+  title: "Savepoint a obnova"
+
+- name: 05-bez-savepointu
+  title: "Bez savepointu (bonus)"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

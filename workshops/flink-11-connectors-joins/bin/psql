@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# psql [args]   PostgreSQL shell in the "postgres" container (database "shop", user "lab") – only with COMPOSE_PROFILES=db
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+exec docker compose -f "$ROOT/docker-compose.yml" exec postgres psql -U lab -d shop "$@"

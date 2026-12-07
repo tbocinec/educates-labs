@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# gen start <orders|sensors|clicks|users|customers|all> [--rate N] [--keys N] [--late-pct P] [--max-late-ms M] [--bad-pct P] [--payments-pct P] [--seed N] [--max-events N]
+# gen stop  <scenario|all>      gen status      gen logs <scenario>
+# (all = orders sensors clicks)
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+ALL="orders sensors clicks"
+case "${1:-status}" in
+  start)
+    what="${2:?scenario: orders|sensors|clicks|users|customers|all}"; shift 2
+    [ "$what" = all ] && what="$ALL"
+    for s in $what; do
+      docker rm -f "gen-$s" >/dev/null 2>&1
+      dc run -d --build --no-deps --name "gen-$s" generator "$s" "$@" >/dev/null && echo "started gen-$s ($s $*)"
+    done ;;
+  stop)
+    what="${2:?scenario|all}"; [ "$what" = all ] && what="$ALL users customers"
+    for s in $what; do docker rm -f "gen-$s" 2>/dev/null | sed 's/^/stopped /'; done ;;
+  status) docker ps --filter name=gen- --format 'table {{.Names}}\t{{.Status}}'; ;;
+  logs)   docker logs --tail 5 "gen-${2:?scenario}" ;;
+  *) echo "usage: gen start|stop|status|logs …"; exit 2 ;;
+esac

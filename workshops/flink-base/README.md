@@ -5,25 +5,46 @@ troubleshooting…) majú stavať na tomto `docker-compose.yml`, `sql/00-init.sq
 
 | Služba | Verzia | Pozn. |
 |--------|--------|-------|
-| Kafka (KRaft, 1 node) | `apache/kafka:4.2.2` | topicy `orders`, `sensors`, `clicks` (3 partície); listener `kafka:9092` (v sieti) a `localhost:9094` (mimo Dockeru) |
+| Kafka (KRaft, 1 node) | `apache/kafka:4.2.2` | topicy `orders`, `sensors`, `clicks`, `users`, `payments` (3 partície), `customers` (3 partície, compacted); listener `kafka:9092` (v sieti) a `localhost:9094` (mimo Dockeru) |
 | Kafka UI | `ghcr.io/kafbat/kafka-ui:v1.5.1` | |
-| Flink | `flink:2.0.2-java17` + `flink-sql-connector-kafka 4.0.1-2.0` v image (`flink/Dockerfile`) | 1 JM (1 GB), 1 TM (1,6 GB, 4 sloty), checkpoint 10 s do `file:///checkpoints`, `table.exec.source.idle-timeout: 10 s` |
+| Flink | `flink:2.3.0-java17` + konektory v image (`flink/Dockerfile`, target `lab`) | Kafka `5.1.0-2.3`; JDBC `4.1.0-2.2` + PostgreSQL driver + OpenLineage (pre 2.3 zatiaľ nie je build, otestované na 2.3.0); 1 JM (1 GB), TaskManagery podľa `lab.env` (default 1 × 1,6 GB, 4 sloty), checkpoint 10 s do `file:///checkpoints`, `table.exec.source.idle-timeout: 10 s` |
 | SQL Client | rovnaký image | `bin/flink-sql`, tabuľky zo `sql/00-init.sql` |
-| Generátory | `generator/Gen.java` (kompilovaný nad kafka-clients z `apache/kafka`) | `bin/gen start orders\|sensors\|clicks\|all [--rate N] [--late-pct P] [--max-late-ms M] [--keys N] [--max-events N]` |
+| Table API | image `flink-lab-jdk:2.3.0` (target `tableapi` = lab + JDK) | `bin/table-api Name.java` – `javac` + `flink run` programu z `tableapi/` |
+| PostgreSQL | `postgres:17-alpine`, profil `db` | len keď `lab.env` obsahuje `COMPOSE_PROFILES=db`; `db/*.sql` sa načíta pri prvom štarte; `bin/psql` |
+| Generátory | `generator/Gen.java` (kompilovaný nad kafka-clients z `apache/kafka`) | `gen start orders\|sensors\|clicks\|users\|customers\|all [--rate N] [--keys N] [--late-pct P] [--max-late-ms M] [--bad-pct P] [--payments-pct P] [--seed N] [--max-events N]` |
+
+Pomocné príkazy (`bin/`): `lab up|wait|status|stats|urls|logs SERVICE|savepoints|reset|down|prebuild`, `gen`, `kafka <nástroj>`,
+`flink <CLI>`, `flink-sql`, `psql`, `table-api`, `rest /path` (Flink REST API), `jobid NAME`, `flink-top` (busy/backpressure/idle
+každého vertexu).
+
+## Ďalšie workshopy stavajú na tomto prostredí
+
+Workshopy `flink-NN-*` majú **kópiu** tohto prostredia (každý workshop sa publikuje ako samostatný image).
+Prostredie sa upravuje **len tu**, potom:
+
+```bash
+scripts/sync-flink-base.sh     # z koreňa educates-labs: skopíruje compose, bin/, flink/, generator/, sql/00-init.sql, setup.d
+```
+
+Každý workshop si môže v `lab.env` zmeniť tvar clustra (`TM_COUNT`, `TM_SLOTS`, `TM_MEMORY`, `TM_MEM_LIMIT`),
+zapnúť PostgreSQL (`COMPOSE_PROFILES=db`) a zvoliť, čo sa má zostaviť vopred (`LAB_PREBUILD="generator table-api"`).
 
 ## Lokálne spustenie
 
 ```bash
-export PATH=$PWD/bin:$PATH                 # lab, gen, kafka, flink-sql, flink
-export FLINK_UI_PORT=18081 KAFKA_UI_PORT=18080   # ak sú 8081/8080 obsadené
+export PATH=$PWD/bin:$PATH                 # lab, gen, kafka, flink-sql, flink, …
+export FLINK_UI_PORT=18081 KAFKA_UI_PORT=18080   # ak sú 8081/8080 obsadené – nastavte VŽDY, inak compose run prerobí JobManager
 lab up && lab wait
 gen start all --rate 5
 flink-sql                                  # SQL Client (súbory pre -f patria do sql/, v kontajneri /opt/sql)
 lab stats                                  # spotreba pamäte
-lab down                                   # zruší všetko vrátane dát (down -v)
+lab down                                   # zruší všetko vrátane dát (down -v, všetky profily)
 ```
 
-## Zmerané zdroje (jeden účastník, 2026-12-04, Docker lokálne)
+## Zmerané zdroje (jeden účastník, Docker lokálne)
+
+2026-12-07, Flink 2.3.0: workshop 11 (JM, 1 TM, Kafka, Kafka UI, PostgreSQL, 2 generátory, 2 joby) ~2,2 GB, s SQL Clientom ~2,5 GB.
+Staršie meranie (2026-12-04, Flink 2.0.2):
 
 | Stav | Pamäť spolu |
 |------|-------------|
@@ -36,13 +57,15 @@ Rozpočet na účastníka **3 GB**, nastavenie Educates: `docker.memory: 5Gi`, `
 
 ## Pre autora labov
 
-- Tabuľky `orders`, `sensors`, `clicks` sú v `sql/00-init.sql` (JSON, watermark `ts - 5 s`, metadáta `partition`/`offset`).
+- Tabuľky `orders`, `sensors`, `clicks`, `users`, `customers` (upsert-kafka), `payments` sú v `sql/00-init.sql` (JSON, watermark `ts - 5 s`, metadáta `partition`/`offset`).
   Správy majú kľúč, ale tabuľky ho nepoužívajú (`key.format` sa nastavuje v labe, ktorý to potrebuje).
 - `ts` je `yyyy-MM-dd HH:mm:ss.SSS` v UTC (štandardný JSON `TIMESTAMP(3)` formát Flinku).
 - Zámerne zapnuté `idle-timeout` – bez neho zamrzne watermark, keď je niektorá partícia prázdna
   (5 kľúčov na 3 partíciách → `sensors` partícia 2 zostáva prázdna). Lab o čase to má vypnúť:
   `SET 'table.exec.source.idle-timeout' = '0 ms';`.
 - Joby bežia s `parallelism.default = 1`, 4 sloty sa míňajú rýchlo – lab, ktorý púšťa viac jobov, to má spomenúť.
+- `FLINK_PROPERTIES` nesmie obsahovať komentáre – image z každého riadku urobí konfiguračný kľúč.
+- Neskoré dáta sa zahadzujú len na **živých** dátach: pri dobiehaní histórie topicu watermark (periodický, 200 ms) nestíha a skoro nič nie je neskoré.
 - Výstupné tabuľky si vytvára každý lab sám (in-memory katalóg zaniká so SQL Clientom).
 
 ## Educates – čo je overené
@@ -56,7 +79,7 @@ Otestované 2026-12-04 na lokálnom Educates 3.8.0 (`educates create-cluster`, K
 
 Neoverené: pohľad v prehliadači (dashboardy, `terminal:execute` bloky) a viac súbežných session.
 Prvé spustenie buildí 2 image (Flink s konektorom a generátor, v ňom sa sťahuje `eclipse-temurin:17-jdk`).
-Rýchlejšie by bolo publikovať `flink-lab:2.0.2` a `flink-lab-generator:1` do registra a v compose použiť tie.
+Rýchlejšie by bolo publikovať `flink-lab:2.3.0` a `flink-lab-generator:2` do registra a v compose použiť tie.
 
 ### Lokálny Educates za firemnou sieťou (WSL, TLS inšpekcia, wildcard DNS)
 

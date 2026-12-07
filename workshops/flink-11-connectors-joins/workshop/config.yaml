@@ -1,0 +1,44 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "11 · Kafka, PostgreSQL, súbory a joiny"
+      duration: 30m
+
+      steps:
+      - 00-uvod
+      - 01-postgres
+      - 02-subor
+      - 03-lookup-join
+      - 04-temporal-join
+      - 05-interval-join
+      - 06-zapis-do-postgres
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-postgres
+  title: "Tabuľka z PostgreSQL"
+
+- name: 02-subor
+  title: "CSV súbor ako tabuľka"
+
+- name: 03-lookup-join
+  title: "Lookup join: Kafka + PostgreSQL"
+
+- name: 04-temporal-join
+  title: "Temporal join: cena v čase objednávky"
+
+- name: 05-interval-join
+  title: "Interval join: objednávka a platba"
+
+- name: 06-zapis-do-postgres
+  title: "Výsledok späť do PostgreSQL"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

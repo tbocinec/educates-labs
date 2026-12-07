@@ -7,7 +7,7 @@ title: Zhrnutie
 Prostredie funguje a poznáte jeho súčasti:
 
 - ✅ **Kafka** s topicmi `orders`, `sensors`, `clicks` a **Kafka UI** na prehliadanie,
-- ✅ **Flink 2.0** session cluster – 1 TaskManager, 4 sloty, checkpointy po 10 s,
+- ✅ **Flink 2.3** session cluster – 1 TaskManager, 4 sloty, checkpointy po 10 s,
 - ✅ **SQL Client** s predpripravenými tabuľkami,
 - ✅ **Generátory**, ktoré vedia vyrobiť aj neskoré dáta a nečinné partície,
 - ✅ viete, koľko pamäte prostredie potrebuje.

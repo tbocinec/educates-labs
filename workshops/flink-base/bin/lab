@@ -1,18 +1,23 @@
 #!/usr/bin/env bash
-# lab up | wait | status | stats | urls | reset | down
+# lab up | wait | status | stats | urls | logs SERVICE | savepoints | reset | down | prebuild
 . "$(dirname "$(readlink -f "$0")")/_common.sh"
+healthy() { dc ps --format '{{.Service}} {{.Health}}' 2>/dev/null | grep -q "^$1 healthy"; }
 case "${1:-status}" in
-  up)     dc up -d --build ;;
+  up)     dc up -d --build --scale taskmanager="${TM_COUNT:-1}" ;;
   wait)   echo -n "Waiting for Flink and Kafka "
-          until [ "$(dc ps --format '{{.Service}} {{.Health}}' 2>/dev/null | grep -cE '^(kafka|jobmanager) healthy')" = 2 ] \
-             && [ -n "$(dc ps -q taskmanager)" ] \
+          until healthy kafka && healthy jobmanager \
+             && { case ",${COMPOSE_PROFILES:-}," in *,db,*) healthy postgres ;; *) true ;; esac; } \
+             && [ "$(dc exec -T jobmanager curl -s localhost:8081/overview 2>/dev/null | grep -o '"taskmanagers":[0-9]*' | cut -d: -f2)" = "${TM_COUNT:-1}" ] \
              && [ "$(dc ps -a --format '{{.Service}} {{.State}} {{.ExitCode}}' | grep -c '^kafka-init exited 0')" = 1 ]; do echo -n .; sleep 3; done
           echo " ready" ;;
   status) dc ps -a --format 'table {{.Service}}\t{{.Status}}\t{{.Ports}}' ;;
   stats)  docker stats --no-stream --format 'table {{.Name}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.CPUPerc}}' $(dc ps -q; docker ps -q --filter name=gen-) ;;
   urls)   echo "Flink UI : http://localhost:${FLINK_UI_PORT:-8081}"; echo "Kafka UI : http://localhost:${KAFKA_UI_PORT:-8080}"; echo "Kafka    : localhost:9094 (from outside Docker), kafka:9092 (inside)" ;;
-  reset)  "$0" gen-stop 2>/dev/null; dc --profile tools down -v --remove-orphans && dc up -d --build ;;
+  reset)  "$0" gen-stop 2>/dev/null; dc --profile '*' down -v --remove-orphans && dc up -d --build --scale taskmanager="${TM_COUNT:-1}" ;;
+  prebuild) dc --profile tools build ${LAB_PREBUILD:-generator} ;;   # on-demand images (generator, table-api) before the first use
+  savepoints) dc exec -T jobmanager bash -c 'ls -1dt /checkpoints/savepoints/savepoint-* 2>/dev/null | sed "s|^|file://|"' ;;   # newest first
+  logs)   shift; dc logs --tail "${TAIL:-40}" "${@:-taskmanager}" ;;
   gen-stop) docker rm -f $(docker ps -aq --filter name=gen-) 2>/dev/null ;;
-  down)   "$0" gen-stop 2>/dev/null; dc --profile tools down -v --remove-orphans ;;
-  *) echo "usage: lab up|wait|status|stats|urls|reset|down"; exit 2 ;;
+  down)   "$0" gen-stop 2>/dev/null; dc --profile '*' down -v --remove-orphans ;;
+  *) echo "usage: lab up|wait|status|stats|urls|logs SERVICE|savepoints|reset|down"; exit 2 ;;
 esac

@@ -1,0 +1,40 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "05 · Čas, watermarky a okná"
+      duration: 20m
+
+      steps:
+      - 00-uvod
+      - 01-tumbling
+      - 02-neskore-data
+      - 03-oneskorenie-watermarku
+      - 04-necinna-particia
+      - 05-dalsie-okna
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-tumbling
+  title: "Tumbling okno a watermark"
+
+- name: 02-neskore-data
+  title: "Neskoré dáta"
+
+- name: 03-oneskorenie-watermarku
+  title: "5 s alebo 30 s?"
+
+- name: 04-necinna-particia
+  title: "Nečinná partícia"
+
+- name: 05-dalsie-okna
+  title: "HOP, CUMULATE, SESSION (bonus)"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

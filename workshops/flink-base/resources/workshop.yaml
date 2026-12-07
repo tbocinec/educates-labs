@@ -4,7 +4,7 @@ metadata:
   name: flink-base
 spec:
   title: "Flink Base – Kafka + Flink lab environment"
-  description: "Shared lab environment for the Apache Flink course: Kafka (KRaft) with Kafka UI, a Flink 2.0 session cluster with SQL Client, and configurable data generators (orders, sensors, clicks). Includes a guided tour of the environment."
+  description: "Shared lab environment for the Apache Flink course: Kafka (KRaft) with Kafka UI, a Flink 2.3 session cluster with SQL Client, and configurable data generators (orders, sensors, clicks, users, customers, payments). Includes a guided tour of the environment."
   url: https://github.com/tbocinec/educates-labs
   difficulty: beginner
   duration: 40m
@@ -30,6 +30,7 @@ spec:
       - /flink/**
       - /generator/**
       - /sql/**
+      - /data/**
       - /README.md
 
   workshop:
@@ -44,6 +45,7 @@ spec:
       - /flink/**
       - /generator/**
       - /sql/**
+      - /data/**
       - /README.md
 
   session:

@@ -1,0 +1,71 @@
+apiVersion: training.educates.dev/v1beta1
+kind: Workshop
+metadata:
+  name: flink-01-kafka-warmup
+spec:
+  title: "Flink 01 – Kafka warm-up"
+  description: "Kafka recap before Flink: topics and partitions, keys and ordering, consumer groups and lag, offset reset and replay of the log. Kafka 4.2 + Kafka UI, mock user data."
+  url: https://github.com/tbocinec/educates-labs
+  difficulty: beginner
+  duration: 15m
+
+  vendor: educates.dev
+  authors:
+    - Tomáš Bočinec
+  tags:
+    - kafka
+    - flink
+
+  publish:
+    image: "$(image_repository)/flink-01-kafka-warmup-files:$(workshop_version)"
+    files:
+    - directory:
+        path: .
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+
+  workshop:
+    image: "ghcr.io/educates/educates-jdk21-environment:latest"
+    files:
+    - image:
+        url: "$(image_repository)/flink-01-kafka-warmup-files:$(workshop_version)"
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+
+  session:
+    namespaces:
+      budget: x-large
+    applications:
+      terminal:
+        enabled: true
+        layout: split
+      editor:
+        enabled: true
+      console:
+        enabled: false
+      docker:
+        enabled: true
+        memory: 5Gi       # the lab needs ~2.5-3 GB (see flink-base/README.md)
+        storage: 12Gi     # images: Flink ~1.7 GB, Kafka, Kafka UI, generator, JDK build stage
+    ingresses:
+    - name: kafka-ui
+      port: 8080
+    - name: flink-ui
+      port: 8081
+    dashboards:
+    - name: Kafka UI
+      url: "$(ingress_protocol)://$(session_namespace)-kafka-ui.$(ingress_domain)"
+    - name: Flink UI
+      url: "$(ingress_protocol)://$(session_namespace)-flink-ui.$(ingress_domain)"

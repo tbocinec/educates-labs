@@ -38,7 +38,7 @@ Na stránke **Overview** nájdite:
 
 - **Task Managers: 1**,
 - **Available Task Slots: 4**,
-- **Running Jobs: 0**.
+- **Running Applications: 0** (Flink 2.3: aplikácia obsahuje jeden alebo viac jobov).
 
 Teraz Kafka UI:
 
@@ -46,7 +46,7 @@ Teraz Kafka UI:
 name: Kafka UI
 ```
 
-V **Topics** uvidíte `orders`, `sensors` a `clicks`, zatiaľ prázdne.
+V **Topics** uvidíte `orders`, `sensors`, `clicks`, `users`, `customers` a `payments`, zatiaľ prázdne.
 
 ## Pozrite sa do konfigurácie
 
@@ -60,5 +60,5 @@ Všimnite si:
 
 - `taskmanager.numberOfTaskSlots: 4` – koľko paralelných úloh sa zmestí do jedného TaskManagera,
 - `execution.checkpointing.interval: 10s` – checkpoint každých 10 sekúnd,
-- `state.checkpoints.dir` – kam sa checkpointy ukladajú,
+- `execution.checkpointing.dir` – kam sa checkpointy ukladajú (v 1.x `state.checkpoints.dir`),
 - `table.exec.source.idle-timeout: 10 s` – o tomto sa dozviete viac pri časových oknách.

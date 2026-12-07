@@ -13,7 +13,13 @@ potrebujeme na ďalších labách**. Všetky voľby:
 | `--keys N` | počet zákazníkov / senzorov / používateľov |
 | `--late-pct P` | **P %** udalostí dostane *starší* čas `ts` – neskoré a neusporiadané dáta |
 | `--max-late-ms M` | ako starý môže byť takýto čas (predvolene 20 000 ms) |
+| `--bad-pct P` | **P %** objednávok má pokazenú sumu (`"amount":"12,50"` – text namiesto čísla) |
+| `--payments-pct P` | k **P %** objednávok príde o 1–30 s platba do topicu `payments` |
+| `--seed N` | rovnaká postupnosť hodnôt pri každom spustení (časy sa riadia hodinami) |
 | `--max-events N` | po N udalostiach sa generátor sám zastaví |
+
+Scenáre: `orders`, `sensors`, `clicks`, `users` (vymyslení používatelia) a `customers` (číselník
+zákazníkov – najprv všetci, potom občasné zmeny úrovne a mesta; mená sedia s `customer_id` v `orders`).
 
 Generátory je potrebné pri zmene nastavení spustiť znova (`gen start` ten starý nahradí).
 

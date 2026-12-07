@@ -17,7 +17,7 @@ Prejdite si záložky v ľavom menu:
 
 | Záložka | Čo tam nájdete |
 |---------|----------------|
-| **Overview** | sloty, bežiace a ukončené joby |
+| **Overview** | sloty a aplikácie (Flink 2.3: aplikácia = jeden alebo viac jobov) |
 | **Task Managers** | zoznam TaskManagerov – kliknite na ten náš: **Metrics** ukazuje rozdelenie pamäte (heap, managed, network…), **Logs** jeho log |
 | **Job Manager** | **Configuration** – overte, že tam vidíte nastavenia z `FLINK_PROPERTIES` |
 | **Jobs** | bežiace a skončené joby |
