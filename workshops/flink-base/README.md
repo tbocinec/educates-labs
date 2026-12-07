@@ -77,7 +77,12 @@ Otestované 2026-12-04 na lokálnom Educates 3.8.0 (`educates create-cluster`, K
 - `~/.bashrc` dostane PATH s `bin/`, `lab wait` skončí po ~1 min (vrátane sťahovania obrazov),
 - ingressy `flink-ui` a `kafka-ui` odpovedajú, generátory, `kafka`, `flink run` a `flink-sql` fungujú v session.
 
-Neoverené: pohľad v prehliadači (dashboardy, `terminal:execute` bloky) a viac súbežných session.
+2026-12-07 (Flink 2.3.0) znova v lokálnom Educates: `flink-03-flink-sql` (inštrukcie sa vykreslia, `lab wait`,
+generátor, `SELECT` z Kafky, prebuild Table API obrazu) a `flink-11-connectors-joins` (`COMPOSE_PROFILES=db`
+z `lab.env`, PostgreSQL healthy, JDBC `SELECT` z Flinku, CSV v `data/`). Ostatné workshopy sú v portáli, ale relácia
+v nich spustená nebola (lokálne sa zmestí len jedna naraz).
+
+Neoverené: klikanie na `terminal:execute` bloky v prehliadači a viac súbežných session.
 Prvé spustenie buildí 2 image (Flink s konektorom a generátor, v ňom sa sťahuje `eclipse-temurin:17-jdk`).
 Rýchlejšie by bolo publikovať `flink-lab:2.3.0` a `flink-lab-generator:2` do registra a v compose použiť tie.
 
@@ -90,3 +95,4 @@ Chyby, ktoré sme pri teste narazili, nesúvisia s workshopom, ale s prostredím
 | Kyverno `ImagePullBackOff`, `x509: certificate signed by unknown authority` | proxy podpisuje TLS vlastnou CA, ktorú Kind node nepozná | `docker cp /etc/ssl/certs/ca-certificates.crt educates-control-plane:/etc/ssl/certs/` + `docker exec educates-control-plane systemctl restart containerd` |
 | Envoy nikdy neready, `Network is unreachable` na verejnú IPv6 | `search` domény z hostiteľa majú wildcard DNS, krátke meno `contour` sa preloží mimo clustra | odstrániť `search` z `/etc/resolv.conf` Kind node (`grep -v ^search … | cat >`) |
 | Session sa nenačíta, `vendir`: certifikát `registry.default.svc.cluster.local` patrí cudziemu serveru | to isté (wildcard DNS) | to isté riešenie, potom novú session |
+| Po reštarte PC/WSL: `Renderer Failed`, `vendir`: `connection refused` na `registry.default.svc` | Kind node aj register dostali po reštarte nové IP, `EndpointSlice registry-1` v `default` ukazuje na staré | `docker inspect educates-registry` (IP v sieti `kind`) a `kubectl --context kind-educates -n default patch endpointslice registry-1 --type=json -p '[{"op":"replace","path":"/endpoints/0/addresses/0","value":"<IP>"}]'`; po reštarte znova aj `resolv.conf` a CA z riadkov vyššie |
