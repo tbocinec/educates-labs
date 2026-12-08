@@ -10,11 +10,12 @@ troubleshooting…) majú stavať na tomto `docker-compose.yml`, `sql/00-init.sq
 | Flink | `flink:2.3.0-java17` + konektory v image (`flink/Dockerfile`, target `lab`) | Kafka `5.1.0-2.3`; JDBC `4.1.0-2.2` + PostgreSQL driver + OpenLineage (pre 2.3 zatiaľ nie je build, otestované na 2.3.0); 1 JM (1 GB), TaskManagery podľa `lab.env` (default 1 × 1,6 GB, 4 sloty), checkpoint 10 s do `file:///checkpoints`, `table.exec.source.idle-timeout: 10 s` |
 | SQL Client | rovnaký image | `bin/flink-sql`, tabuľky zo `sql/00-init.sql` |
 | Table API | image `flink-lab-jdk:2.3.0` (target `tableapi` = lab + JDK) | `bin/table-api Name.java` – `javac` + `flink run` programu z `tableapi/` |
+| DataStream | rovnaký image ako Table API | `bin/datastream` – `javac` všetkých `datastream/*.java` (balík `training`), JAR sa zostaví v `/tmp` kontajnera, odošle sa `flink run -d`; `--rest` použije `POST /jars/upload` a `/jars/:id/run`. Flink a konektory sú v `/opt/flink/lib`, takže netreba Maven. |
 | PostgreSQL | `postgres:17-alpine`, profil `db` | len keď `lab.env` obsahuje `COMPOSE_PROFILES=db`; `db/*.sql` sa načíta pri prvom štarte; `bin/psql` |
 | Generátory | `generator/Gen.java` (kompilovaný nad kafka-clients z `apache/kafka`) | `gen start orders\|sensors\|clicks\|users\|customers\|all [--rate N] [--keys N] [--late-pct P] [--max-late-ms M] [--bad-pct P] [--payments-pct P] [--seed N] [--max-events N]` |
 
 Pomocné príkazy (`bin/`): `lab up|wait|status|stats|urls|logs SERVICE|savepoints|reset|down|prebuild`, `gen`, `kafka <nástroj>`,
-`flink <CLI>`, `flink-sql`, `psql`, `table-api`, `rest /path` (Flink REST API), `jobid NAME`, `flink-top` (busy/backpressure/idle
+`flink <CLI>`, `flink-sql`, `psql`, `table-api`, `datastream [--rest] [Class] [args]` (kompiluje `datastream/*.java`, zbalí JAR a pošle ho cez `flink run -d` alebo cez REST), `rest /path` (Flink REST API), `jobid NAME`, `flink-top` (busy/backpressure/idle
 každého vertexu).
 
 ## Ďalšie workshopy stavajú na tomto prostredí

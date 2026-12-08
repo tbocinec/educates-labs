@@ -1,0 +1,75 @@
+apiVersion: training.educates.dev/v1beta1
+kind: Workshop
+metadata:
+  name: flink-06-datastream
+spec:
+  title: "Flink 06 – DataStream API: from code to a running job"
+  description: "Read a real DataStream job (Kafka source, watermarks, keyBy, a KeyedProcessFunction with state and timers, side output, Kafka sinks), compile and submit it to the cluster from the terminal, see it in the Flink UI and in Kafka, change the code and ship it again – with the CLI and with the REST API."
+  url: https://github.com/tbocinec/educates-labs
+  difficulty: beginner
+  duration: 120m
+  vendor: educates.dev
+  authors:
+    - Tomáš Bočinec
+  tags:
+    - flink
+    - datastream
+    - kafka
+
+  publish:
+    image: "$(image_repository)/flink-06-datastream-files:$(workshop_version)"
+    files:
+    - directory:
+        path: .
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+      - /lab.env
+      - /datastream/**
+
+  workshop:
+    image: "ghcr.io/educates/educates-jdk21-environment:latest"
+    files:
+    - image:
+        url: "$(image_repository)/flink-06-datastream-files:$(workshop_version)"
+      includePaths:
+      - /workshop/**
+      - /docker-compose.yml
+      - /bin/**
+      - /flink/**
+      - /generator/**
+      - /sql/**
+      - /data/**
+      - /lab.env
+      - /datastream/**
+
+  session:
+    namespaces:
+      budget: x-large
+    applications:
+      terminal:
+        enabled: true
+        layout: split
+      editor:
+        enabled: true
+      console:
+        enabled: false
+      docker:
+        enabled: true
+        memory: 5Gi       # the lab needs ~2.5 GB (see flink-base/README.md)
+        storage: 12Gi     # images: Flink ~1.7 GB, Kafka, Kafka UI, generator, JDK build stage
+    ingresses:
+    - name: kafka-ui
+      port: 8080
+    - name: flink-ui
+      port: 8081
+    dashboards:
+    - name: Kafka UI
+      url: "$(ingress_protocol)://$(session_namespace)-kafka-ui.$(ingress_domain)"
+    - name: Flink UI
+      url: "$(ingress_protocol)://$(session_namespace)-flink-ui.$(ingress_domain)"

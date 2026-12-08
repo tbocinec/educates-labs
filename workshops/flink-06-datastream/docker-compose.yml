@@ -1,0 +1,168 @@
+# flink-base – shared lab environment: Kafka 4.2 (KRaft) + Kafka UI + Flink 2.3 session cluster + data generators
+#   lab up | lab status | lab stats | lab reset | gen start all | flink-sql
+# Images flink-lab, flink-lab-jdk, flink-lab-generator are prebuilt by CI (ghcr.io/tbocinec); to build them locally: LAB_BUILD=1 lab up
+# Ports (published on localhost): Flink UI 8081, Kafka UI 8080, Kafka for clients outside Docker 9094.
+# Locally, when a port is taken:  FLINK_UI_PORT=18081 KAFKA_UI_PORT=18080 lab up
+# TaskManagers: TM_COUNT (default 1), TM_SLOTS (4), TM_MEMORY (1600m), TM_MEM_LIMIT (1856m) – a workshop can set them in lab.env
+name: flink-base
+
+# Flink configuration (no comments INSIDE the block – the image turns every line into a config key).
+# table.exec.source.idle-timeout = 10 s is a lab default: a source partition without data (e.g. 5 keys on
+# 3 partitions) must not freeze the watermark. Flink's default is 0 = off; workshop 05 switches it off on purpose.
+x-flink-env: &flink-env
+  FLINK_PROPERTIES: |
+    jobmanager.rpc.address: jobmanager
+    rest.address: jobmanager
+    jobmanager.memory.process.size: 1024m
+    taskmanager.memory.process.size: ${TM_MEMORY:-1600m}
+    taskmanager.numberOfTaskSlots: ${TM_SLOTS:-4}
+    execution.checkpointing.interval: 10s
+    execution.checkpointing.dir: file:///checkpoints
+    execution.checkpointing.savepoint-dir: file:///checkpoints/savepoints
+    table.exec.source.idle-timeout: 10 s
+
+services:
+  kafka:
+    image: apache/kafka:4.2.2
+    hostname: kafka
+    ports:
+      - "9094:9094"
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://localhost:9094
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9093
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_NUM_PARTITIONS: 3          # safety net: auto-created topics also get 3 partitions
+      KAFKA_HEAP_OPTS: -Xms512M -Xmx512M
+    mem_limit: 896m
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 10s
+      retries: 20
+      start_period: 10s
+
+  kafka-init:                       # creates the lab topics, then exits
+    image: apache/kafka:4.2.2
+    depends_on:
+      kafka: { condition: service_healthy }
+    restart: "no"
+    entrypoint: ["bash", "-c"]
+    command:
+      - |
+        for t in orders sensors clicks users payments; do
+          /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+            --topic $$t --partitions 3 --replication-factor 1
+        done
+        # customers = a dimension (latest value per key) → compacted topic
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists \
+          --topic customers --partitions 3 --replication-factor 1 --config cleanup.policy=compact
+    mem_limit: 256m
+
+  kafka-ui:
+    image: ghcr.io/kafbat/kafka-ui:v1.5.1
+    ports:
+      - "${KAFKA_UI_PORT:-8080}:8080"
+    environment:
+      KAFKA_CLUSTERS_0_NAME: flink-base
+      KAFKA_CLUSTERS_0_BOOTSTRAPSERVERS: kafka:9092
+      DYNAMIC_CONFIG_ENABLED: "false"
+      JAVA_OPTS: -Xms128m -Xmx384m
+    depends_on:
+      kafka: { condition: service_healthy }
+    mem_limit: 640m
+
+  init-checkpoints:                 # named volume is root-owned; Flink runs as uid 9999
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
+    user: root
+    entrypoint: ["bash", "-c", "chown -R flink:flink /checkpoints"]
+    volumes:
+      - checkpoints:/checkpoints
+    mem_limit: 128m
+
+  jobmanager:
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
+    command: jobmanager
+    depends_on:
+      init-checkpoints: { condition: service_completed_successfully }
+    volumes:
+      - checkpoints:/checkpoints
+      - ./data:/opt/data:ro           # files for the filesystem connector (workshop 11)
+    ports:
+      - "${FLINK_UI_PORT:-8081}:8081"
+    environment: *flink-env
+    mem_limit: 1280m
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8081/overview >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 5s
+
+  taskmanager:
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
+    command: taskmanager
+    depends_on:
+      jobmanager: { condition: service_healthy }
+    volumes:
+      - checkpoints:/checkpoints
+      - ./data:/opt/data:ro
+    environment: *flink-env
+    mem_limit: ${TM_MEM_LIMIT:-1856m}
+
+  # ---- optional database (workshop 11): enabled with COMPOSE_PROFILES=db in lab.env ----
+  postgres:
+    profiles: [db]
+    image: postgres:17-alpine
+    hostname: postgres
+    environment:
+      POSTGRES_USER: lab
+      POSTGRES_PASSWORD: lab
+      POSTGRES_DB: shop
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d:ro    # *.sql here runs once, on the first start
+    mem_limit: 256m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U lab -d shop"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  # ---- on demand (docker compose run …, usually through bin/gen and bin/flink-sql) ----
+  sql-client:
+    profiles: [tools]
+    image: ghcr.io/tbocinec/flink-lab:2.3.0
+    command: ["bin/sql-client.sh", "-i", "/opt/sql/00-init.sql"]
+    environment: *flink-env
+    volumes:
+      - ./sql:/opt/sql
+      - ./data:/opt/data:ro
+    depends_on: [jobmanager]
+    mem_limit: 768m
+
+  table-api:                        # bin/table-api X.java: javac + flink run against the session cluster
+    profiles: [tools]
+    image: ghcr.io/tbocinec/flink-lab-jdk:2.3.0
+    environment: *flink-env
+    volumes:
+      - ./tableapi:/opt/tableapi
+    depends_on: [jobmanager]
+    mem_limit: 768m
+
+  generator:
+    profiles: [tools]
+    image: ghcr.io/tbocinec/flink-lab-generator:2
+    environment:
+      BOOTSTRAP: kafka:9092
+    mem_limit: 320m
+
+volumes:
+  checkpoints:

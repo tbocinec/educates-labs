@@ -1,0 +1,40 @@
+renderer: markdown
+
+pathways:
+  default: workshop
+
+  paths:
+    workshop:
+      title: "06 · DataStream API: od kódu k bežiacemu jobu"
+      duration: 20m
+
+      steps:
+      - 00-uvod
+      - 01-kod
+      - 02-odoslanie
+      - 03-vystup
+      - 04-zmena-kodu
+      - 05-rest
+      - 99-zhrnutie
+
+modules:
+- name: 00-uvod
+  title: "Úvod a štart prostredia"
+
+- name: 01-kod
+  title: "Prečítajte si kód"
+
+- name: 02-odoslanie
+  title: "Kompilácia a odoslanie jobu"
+
+- name: 03-vystup
+  title: "Výstup v Kafke"
+
+- name: 04-zmena-kodu
+  title: "Zmeňte kód a nasaďte ho znova"
+
+- name: 05-rest
+  title: "Druhý spôsob: REST API"
+
+- name: 99-zhrnutie
+  title: "Zhrnutie"

@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# flink-top [NAME]   busy / backpressured / idle time (ms per second, max over subtasks) of every vertex of the running jobs
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+rest() { dc exec -T jobmanager curl -s "localhost:8081$1"; }
+command -v python3 >/dev/null 2>&1 || { echo "flink-top needs python3"; exit 1; }
+for j in $(rest /jobs/overview | python3 -c "import json,sys; [print(j['jid']) for j in json.load(sys.stdin)['jobs'] if j['state']=='RUNNING' and '${1:-}' in j['name']]"); do
+  rest "/jobs/$j" | python3 -c "import json,sys; d=json.load(sys.stdin); print(f\"\n{d['name']}  ({d['jid']})\"); print(f\"  {'vertex':<52} {'p':>2} {'busy':>5} {'backpr':>6} {'idle':>5}\")"
+  for v in $(rest "/jobs/$j" | python3 -c "import json,sys; [print(v['id']) for v in json.load(sys.stdin)['vertices']]"); do
+    name="$(rest "/jobs/$j/vertices/$v" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['name'][:52], d['parallelism'])")"
+    rest "/jobs/$j/vertices/$v/subtasks/metrics?get=busyTimeMsPerSecond,backPressuredTimeMsPerSecond,idleTimeMsPerSecond" \
+      | NAME="$name" python3 -c "
+import json,os,sys; m={x['id']:x for x in json.load(sys.stdin)}; n,p=os.environ['NAME'].rsplit(' ',1)
+g=lambda k: '%5.0f' % m[k]['max'] if k in m else '    -'
+print(f'  {n:<52} {p:>2} {g(\"busyTimeMsPerSecond\")} {g(\"backPressuredTimeMsPerSecond\"):>6} {g(\"idleTimeMsPerSecond\")}')"
+  done
+done

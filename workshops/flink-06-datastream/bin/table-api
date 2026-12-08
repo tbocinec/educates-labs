@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# table-api Name.java   compile tableapi/Name.java (class Name, no package) and submit it with `flink run`
+#                       to the session cluster; the program's print() output appears here
+. "$(dirname "$(readlink -f "$0")")/_common.sh"
+f="${1:?usage: table-api Name.java   (the file is in $ROOT/tableapi/)}"; shift
+cls="$(basename "$f" .java)"
+exec docker compose -f "$ROOT/docker-compose.yml" ${LAB_BUILD:+-f "$ROOT/docker-compose.build.yml"} run --rm ${BUILD_FLAG:-} table-api bash -c "
+  set -e; mkdir -p /tmp/classes
+  echo '» javac $f'; javac -nowarn -cp '/opt/flink/lib/*' -d /tmp/classes '/opt/tableapi/$f'
+  jar cf /tmp/job.jar -C /tmp/classes .
+  echo '» flink run -c $cls'; exec /opt/flink/bin/flink run -c '$cls' /tmp/job.jar $*"
