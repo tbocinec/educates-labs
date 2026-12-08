@@ -22,9 +22,10 @@ jobs:
         run: |
           set -eux
           R=ghcr.io/tbocinec
-          docker build --target lab      -t $R/flink-lab:2.3.0     workshops/flink-base/flink
-          docker build --target tableapi -t $R/flink-lab-jdk:2.3.0 workshops/flink-base/flink
-          docker build                   -t $R/flink-lab-generator:2 workshops/flink-base/generator
+          L="--label org.opencontainers.image.source=https://github.com/${{ github.repository }}"   # links the package to the repository (write access for GITHUB_TOKEN)
+          docker build $L --target lab      -t $R/flink-lab:2.3.0     workshops/flink-base/flink
+          docker build $L --target tableapi -t $R/flink-lab-jdk:2.3.0 workshops/flink-base/flink
+          docker build $L                   -t $R/flink-lab-generator:2 workshops/flink-base/generator
           docker push $R/flink-lab:2.3.0
           docker push $R/flink-lab-jdk:2.3.0
           docker push $R/flink-lab-generator:2
